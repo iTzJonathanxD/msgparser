@@ -1,5 +1,7 @@
 # MsgParser
 
+[![CI](https://github.com/iTzJonathanxD/msgparser/actions/workflows/ci.yml/badge.svg)](https://github.com/iTzJonathanxD/msgparser/actions/workflows/ci.yml)
+
 API en FastAPI que lee mensajes de reservas y devuelve los datos en formato estructurado: número de reserva, estado y fecha.
 
 ## Cómo funciona
@@ -85,6 +87,8 @@ tests/            Pruebas con pytest (el LLM se simula)
 
 ```bash
 pytest
+ruff check .
+ruff format --check .
 ```
 
-Las pruebas simulan el modelo, así que no necesitan Ollama en ejecución.
+Las pruebas simulan el modelo, así que no necesitan Ollama en ejecución. GitHub Actions ejecuta el lint, el formato y las pruebas en Python 3.10, 3.11 y 3.12 en cada push.
