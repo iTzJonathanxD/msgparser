@@ -2,9 +2,28 @@
 
 API en FastAPI que lee mensajes de reservas y devuelve los datos en formato estructurado: número de reserva, estado y fecha.
 
+## Cómo funciona
+
+1. El mensaje se envía a un modelo local de [Ollama](https://ollama.com) con el esquema JSON de `DatosReserva` como formato de salida obligatorio.
+2. La respuesta del modelo se valida con Pydantic. Si el JSON es inválido o no cumple el esquema, se reintenta una vez.
+3. Si el modelo sigue fallando o Ollama no está disponible, se usa la extracción con expresiones regulares como respaldo.
+
 ## Requisitos
 
 - Python 3.10 o superior
+- [Ollama](https://ollama.com/download) con un modelo descargado (opcional: sin él la API usa solo regex)
+
+```bash
+ollama pull llama3.2
+```
+
+## Configuración
+
+| Variable | Por defecto | Descripción |
+|---|---|---|
+| `OLLAMA_URL` | `http://127.0.0.1:11434` | Dirección del servidor de Ollama |
+| `OLLAMA_MODELO` | `llama3.2` | Modelo que extrae los datos |
+| `OLLAMA_TIMEOUT` | `30` | Segundos máximos de espera por respuesta |
 
 ## Instalación
 
@@ -51,3 +70,5 @@ Si el mensaje no trae número de reserva, la API responde 422.
 ```bash
 pytest
 ```
+
+Las pruebas simulan el modelo, así que no necesitan Ollama en ejecución.
