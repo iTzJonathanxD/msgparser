@@ -1,11 +1,101 @@
+import json
 from datetime import date
+from types import SimpleNamespace
 
 import pytest
 from fastapi.testclient import TestClient
+from ollama import ResponseError
 
+import main
 from main import EstadoReserva, app, detectar_estado, extraer_fecha, extraer_numero
 
 cliente = TestClient(app)
+
+
+class LLMFalso:
+    def __init__(self, *respuestas):
+        self.respuestas = list(respuestas)
+        self.llamadas = 0
+
+    def chat(self, **kwargs):
+        self.llamadas += 1
+        respuesta = self.respuestas.pop(0)
+        if isinstance(respuesta, Exception):
+            raise respuesta
+        return SimpleNamespace(message=SimpleNamespace(content=respuesta))
+
+
+@pytest.fixture(autouse=True)
+def llm_caido(monkeypatch):
+    falso = LLMFalso(*[ConnectionError("Ollama no disponible")] * 5)
+    monkeypatch.setattr(main, "cliente_llm", falso)
+    return falso
+
+
+def usar_llm(monkeypatch, *respuestas):
+    falso = LLMFalso(*respuestas)
+    monkeypatch.setattr(main, "cliente_llm", falso)
+    return falso
+
+
+def test_usa_la_respuesta_del_llm(monkeypatch):
+    falso = usar_llm(
+        monkeypatch,
+        json.dumps({"numero_reserva": "A-77", "estado": "modificada", "fecha": "2026-12-20"}),
+    )
+    respuesta = cliente.post(
+        "/mensajes", json={"texto": "El huésped de la A-77 cambió su llegada al 20 de diciembre"}
+    )
+    assert respuesta.status_code == 200
+    assert respuesta.json() == {
+        "numero_reserva": "A-77",
+        "estado": "modificada",
+        "fecha": "2026-12-20",
+    }
+    assert falso.llamadas == 1
+
+
+def test_reintenta_si_el_llm_devuelve_json_invalido(monkeypatch):
+    falso = usar_llm(
+        monkeypatch,
+        "esto no es json",
+        json.dumps({"numero_reserva": "4821", "estado": "cancelada", "fecha": None}),
+    )
+    respuesta = cliente.post("/mensajes", json={"texto": "La reserva 4821 fue cancelada"})
+    assert respuesta.status_code == 200
+    assert respuesta.json()["estado"] == "cancelada"
+    assert falso.llamadas == 2
+
+
+def test_usa_regex_si_el_llm_falla_dos_veces(monkeypatch):
+    falso = usar_llm(
+        monkeypatch,
+        json.dumps({"numero_reserva": "4821", "estado": "perdida"}),
+        json.dumps({"estado": "cancelada"}),
+    )
+    respuesta = cliente.post("/mensajes", json={"texto": "Reserva 4821 confirmada el 15/10/2026"})
+    assert respuesta.status_code == 200
+    assert respuesta.json() == {
+        "numero_reserva": "4821",
+        "estado": "confirmada",
+        "fecha": "2026-10-15",
+    }
+    assert falso.llamadas == 2
+
+
+def test_no_reintenta_si_ollama_devuelve_error(monkeypatch):
+    falso = usar_llm(monkeypatch, ResponseError("model not found", 404))
+    respuesta = cliente.post("/mensajes", json={"texto": "La reserva 4821 fue cancelada"})
+    assert respuesta.status_code == 200
+    assert respuesta.json()["numero_reserva"] == "4821"
+    assert falso.llamadas == 1
+
+
+def test_llm_caido_usa_regex(llm_caido):
+    respuesta = cliente.post("/mensajes", json={"texto": "La reserva 4821 fue cancelada"})
+    assert respuesta.status_code == 200
+    assert respuesta.json()["estado"] == "cancelada"
+    assert llm_caido.llamadas == 1
 
 
 @pytest.mark.parametrize(
