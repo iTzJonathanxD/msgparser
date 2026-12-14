@@ -1,0 +1,30 @@
+{"texto": "La reserva 4821 fue cancelada", "esperado": {"numero_reserva": "4821", "estado": "cancelada", "fecha": null}}
+{"texto": "Reserva #5512 confirmada para el 15/10/2026", "esperado": {"numero_reserva": "5512", "estado": "confirmada", "fecha": "2026-10-15"}}
+{"texto": "Hola! Les escribo por la reserva 4821, al final no podremos viajar, por favor anúlenla.", "esperado": {"numero_reserva": "4821", "estado": "cancelada", "fecha": null}}
+{"texto": "Booking confirmation #88213: check-in on 2026-12-20, 2 guests.", "esperado": {"numero_reserva": "88213", "estado": "confirmada", "fecha": "2026-12-20"}}
+{"texto": "El huésped de la reserva BK-5521 quiere mover su llegada al 3 de enero de 2027.", "esperado": {"numero_reserva": "BK-5521", "estado": "modificada", "fecha": "2027-01-03"}}
+{"texto": "Reserva 7781 confirmada para el 15/01/2027", "esperado": {"numero_reserva": "7781", "estado": "confirmada", "fecha": "2027-01-15"}}
+{"texto": "Nueva solicitud: reserva 9034 para el 28/02/2027, esperando pago.", "esperado": {"numero_reserva": "9034", "estado": "pendiente", "fecha": "2027-02-28"}}
+{"texto": "Your reservation 66120 has been cancelled by the guest.", "esperado": {"numero_reserva": "66120", "estado": "cancelada", "fecha": null}}
+{"texto": "Buenas tardes, confirmo la reserva número 3301 para el 5 de marzo de 2027. Gracias!", "esperado": {"numero_reserva": "3301", "estado": "confirmada", "fecha": "2027-03-05"}}
+{"texto": "Cambio de fecha en la reserva 4410: ahora llega el 12/04/2027", "esperado": {"numero_reserva": "4410", "estado": "modificada", "fecha": "2027-04-12"}}
+{"texto": "Reservation HM-20931 modified: new check-in date 2027-05-01", "esperado": {"numero_reserva": "HM-20931", "estado": "modificada", "fecha": "2027-05-01"}}
+{"texto": "Reserva 1290 recibida, pendiente de confirmación por parte del anfitrión.", "esperado": {"numero_reserva": "1290", "estado": "pendiente", "fecha": null}}
+{"texto": "Se canceló la reserva 7702 del 20/06/2027 por falta de pago.", "esperado": {"numero_reserva": "7702", "estado": "cancelada", "fecha": "2027-06-20"}}
+{"texto": "Hi, I'd like to change my booking #45821 to arrive on 2027-07-10 instead.", "esperado": {"numero_reserva": "45821", "estado": "modificada", "fecha": "2027-07-10"}}
+{"texto": "Pago recibido. Tu reserva 8830 para el 01/08/2027 está confirmada.", "esperado": {"numero_reserva": "8830", "estado": "confirmada", "fecha": "2027-08-01"}}
+{"texto": "El cliente de la reserva 5167 pidió anularla, ya no viene.", "esperado": {"numero_reserva": "5167", "estado": "cancelada", "fecha": null}}
+{"texto": "Reserva 2045: el huésped agregó una noche más, ahora sale el 15/09/2027.", "esperado": {"numero_reserva": "2045", "estado": "modificada", "fecha": "2027-09-15"}}
+{"texto": "Confirmed! Booking 99012 for October 3, 2027.", "esperado": {"numero_reserva": "99012", "estado": "confirmada", "fecha": "2027-10-03"}}
+{"texto": "Reserva Nº 6634 cancelada por el anfitrión.", "esperado": {"numero_reserva": "6634", "estado": "cancelada", "fecha": null}}
+{"texto": "Tenemos una nueva reserva, la 3920, para el 24 de diciembre de 2026. Aún no paga.", "esperado": {"numero_reserva": "3920", "estado": "pendiente", "fecha": "2026-12-24"}}
+{"texto": "Reservation ABX-7731 confirmed for 2027-01-30.", "esperado": {"numero_reserva": "ABX-7731", "estado": "confirmada", "fecha": "2027-01-30"}}
+{"texto": "La reserva 1188 sigue en espera de pago.", "esperado": {"numero_reserva": "1188", "estado": "pendiente", "fecha": null}}
+{"texto": "Modificación reserva 5520: cambia de habitación doble a suite, misma fecha 18/03/2027.", "esperado": {"numero_reserva": "5520", "estado": "modificada", "fecha": "2027-03-18"}}
+{"texto": "Cancelación confirmada de la reserva 4404.", "esperado": {"numero_reserva": "4404", "estado": "cancelada", "fecha": null}}
+{"texto": "Solicitud de reserva 7015 para el 2027-02-14, falta que el anfitrión acepte.", "esperado": {"numero_reserva": "7015", "estado": "pendiente", "fecha": "2027-02-14"}}
+{"texto": "Guest from booking 30417 asked to cancel. Refund processed.", "esperado": {"numero_reserva": "30417", "estado": "cancelada", "fecha": null}}
+{"texto": "Reserva 8123 confirmada ✅ llegada 09/11/2027", "esperado": {"numero_reserva": "8123", "estado": "confirmada", "fecha": "2027-11-09"}}
+{"texto": "Hola, quiero mover mi reserva 2290 al 17 de mayo de 2027.", "esperado": {"numero_reserva": "2290", "estado": "modificada", "fecha": "2027-05-17"}}
+{"texto": "Reserva #7340 anulada.", "esperado": {"numero_reserva": "7340", "estado": "cancelada", "fecha": null}}
+{"texto": "Nueva reserva 6051 confirmada automáticamente para el 22/07/2027", "esperado": {"numero_reserva": "6051", "estado": "confirmada", "fecha": "2027-07-22"}}
