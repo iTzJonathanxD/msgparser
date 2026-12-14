@@ -34,7 +34,7 @@ Copia `.env.example` como `.env` y ajusta los valores. El archivo `.env` no se s
 python -m venv .venv
 .venv\Scripts\activate        # Windows
 source .venv/bin/activate     # Mac o Linux
-pip install -r requirements.txt
+pip install -e ".[dev]"
 ```
 
 ## Uso

@@ -1,4 +1,0 @@
-fastapi[standard]
-ollama
-pytest
-pydantic-settings
