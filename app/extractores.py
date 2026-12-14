@@ -12,7 +12,13 @@ PATRON_FECHA = re.compile(r"\b(\d{1,2})[/-](\d{1,2})[/-](\d{4})\b")
 
 PALABRAS_ESTADO = {
     EstadoReserva.cancelada: ("cancelada", "cancelado", "cancelación", "cancelacion", "anulada"),
-    EstadoReserva.modificada: ("modificada", "modificado", "modificación", "modificacion", "cambio"),
+    EstadoReserva.modificada: (
+        "modificada",
+        "modificado",
+        "modificación",
+        "modificacion",
+        "cambio",
+    ),
     EstadoReserva.confirmada: ("confirmada", "confirmado", "confirmación", "confirmacion"),
 }
 
