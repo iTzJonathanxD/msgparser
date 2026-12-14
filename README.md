@@ -47,6 +47,22 @@ fastapi dev app/main.py
 
 La documentación interactiva queda en http://127.0.0.1:8000/docs
 
+## Docker
+
+Levanta la API y Ollama con un solo comando. La primera vez descarga el modelo, unos 2 GB:
+
+```bash
+docker compose up --build
+```
+
+Con una GPU NVIDIA, agrega el archivo de GPU:
+
+```bash
+docker compose -f docker-compose.yml -f docker-compose.gpu.yml up --build
+```
+
+Para usar otro modelo, define `OLLAMA_MODELO` antes de levantar los servicios.
+
 ## Endpoints
 
 | Método | Ruta | Descripción |
@@ -119,4 +135,4 @@ ruff check .
 ruff format --check .
 ```
 
-Las pruebas simulan el modelo, así que no necesitan Ollama en ejecución. GitHub Actions ejecuta el lint, el formato y las pruebas en Python 3.10, 3.11 y 3.12 en cada push.
+Las pruebas simulan el modelo, así que no necesitan Ollama en ejecución. GitHub Actions ejecuta el lint, el formato y las pruebas en Python 3.10, 3.11 y 3.12 en cada push, y además construye la imagen de Docker y comprueba que la API responde.
