@@ -66,6 +66,11 @@ def extraer_fecha(texto: str) -> date | None:
 app = FastAPI(title="MsgParser")
 
 
+@app.get("/salud")
+def salud() -> dict[str, str]:
+    return {"estado": "ok"}
+
+
 @app.post("/mensajes", response_model=DatosReserva)
 def procesar_mensaje(mensaje: MensajeEntrada) -> DatosReserva:
     numero = extraer_numero(mensaje.texto)

@@ -71,3 +71,9 @@ def test_mensaje_sin_numero_devuelve_422():
     respuesta = cliente.post("/mensajes", json={"texto": "Hola, quisiera información"})
     assert respuesta.status_code == 422
     assert respuesta.json()["detail"] == "No se encontró el número de reserva en el mensaje"
+
+
+def test_salud():
+    respuesta = cliente.get("/salud")
+    assert respuesta.status_code == 200
+    assert respuesta.json() == {"estado": "ok"}
