@@ -7,8 +7,9 @@ from fastapi.testclient import TestClient
 from ollama import ResponseError
 
 import main
+from app.extractores import detectar_estado, extraer_fecha, extraer_numero
 from app.modelos import EstadoReserva
-from main import app, detectar_estado, extraer_fecha, extraer_numero
+from main import app
 
 cliente = TestClient(app)
 
