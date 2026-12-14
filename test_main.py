@@ -8,8 +8,8 @@ from ollama import ResponseError
 
 from app import llm
 from app.extractores import detectar_estado, extraer_fecha, extraer_numero
+from app.main import app
 from app.modelos import EstadoReserva
-from main import app
 
 cliente = TestClient(app)
 
