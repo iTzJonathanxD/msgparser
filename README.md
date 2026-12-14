@@ -82,10 +82,20 @@ Resultados con `llama3.2` en una GPU de portátil (RTX 4050, 6 GB):
 
 | Método | Número | Estado | Fecha | Todo correcto | Tiempo medio |
 |---|---|---|---|---|---|
-| LLM (llama3.2) | 100% | 100% | 93% | 93% | 0.60 s |
+| LLM (llama3.2) | 100% | 100% | 100% | 100% | 0.48 s |
 | Regex | 77% | 47% | 70% | 47% | 0.00 s |
 
 El detalle de cada fallo está en [evaluacion/resultados.md](evaluacion/resultados.md).
+
+### Cómo se mejoró el prompt
+
+| Versión del prompt | Todo correcto | Problema |
+|---|---|---|
+| Solo instrucciones | 93% | Inventaba fechas en mensajes que no tenían ninguna |
+| Instrucciones + "nunca inventes una fecha" | 77% | Empeoró: inventó fechas en más mensajes |
+| Instrucciones + dos ejemplos (few-shot) | 100% | — |
+
+Los ejemplos del prompt no forman parte del conjunto de evaluación. Con 30 mensajes el resultado es orientativo: un conjunto más grande daría una medida más fiable.
 
 ## Estructura
 

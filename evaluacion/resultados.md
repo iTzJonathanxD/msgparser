@@ -4,19 +4,14 @@
 
 | Método | Número | Estado | Fecha | Todo correcto | Tiempo medio |
 |---|---|---|---|---|---|
-| LLM (llama3.2) | 100% | 100% | 93% | 93% | 0.60 s |
+| LLM (llama3.2) | 100% | 100% | 100% | 100% | 0.48 s |
 | Regex | 77% | 47% | 70% | 47% | 0.00 s |
 
 ## Fallos
 
 ### LLM (llama3.2)
 
-- Reserva 1290 recibida, pendiente de confirmación por parte del anfitrión.
-  - esperado: 1290 · pendiente · sin fecha
-  - obtenido: 1290 · pendiente · 2024-01-01
-- La reserva 1188 sigue en espera de pago.
-  - esperado: 1188 · pendiente · sin fecha
-  - obtenido: 1188 · pendiente · 2023-12-01
+Sin fallos.
 
 ### Regex
 
