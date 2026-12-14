@@ -31,3 +31,26 @@ jobs:
 
       - name: Pruebas
         run: pytest
+
+  docker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Validar docker-compose
+        run: docker compose -f docker-compose.yml -f docker-compose.gpu.yml config --quiet
+
+      - name: Construir imagen
+        run: docker build -t msgparser .
+
+      - name: Probar contenedor
+        run: |
+          docker run -d --name msgparser -p 8000:8000 msgparser
+          for i in $(seq 1 30); do curl -sf http://127.0.0.1:8000/salud && break; sleep 1; done
+          curl -sf -X POST http://127.0.0.1:8000/mensajes \
+            -H "Content-Type: application/json" \
+            -d '{"texto": "Reserva 7781 confirmada para el 15/01/2027"}'
+
+      - name: Logs del contenedor
+        if: failure()
+        run: docker logs msgparser
