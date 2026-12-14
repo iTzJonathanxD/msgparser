@@ -70,6 +70,23 @@ Respuesta:
 
 `origen` indica si los datos los extrajo el LLM (`llm`) o el respaldo con expresiones regulares (`regex`). Si el mensaje no trae número de reserva, la API responde 422.
 
+## Evaluación
+
+Para medir cuánto aporta el LLM, `evaluacion/mensajes.jsonl` contiene 30 mensajes etiquetados a mano: en español e inglés, con códigos alfanuméricos, fechas escritas en palabras y estados que se deducen del contexto. El script compara campo por campo lo que extrae cada método:
+
+```bash
+python -m evaluacion.evaluar --salida evaluacion/resultados.md
+```
+
+Resultados con `llama3.2` en una GPU de portátil (RTX 4050, 6 GB):
+
+| Método | Número | Estado | Fecha | Todo correcto | Tiempo medio |
+|---|---|---|---|---|---|
+| LLM (llama3.2) | 100% | 100% | 93% | 93% | 0.60 s |
+| Regex | 77% | 47% | 70% | 47% | 0.00 s |
+
+El detalle de cada fallo está en [evaluacion/resultados.md](evaluacion/resultados.md).
+
 ## Estructura
 
 ```
@@ -80,6 +97,7 @@ app/
   extractores.py  Extracción con expresiones regulares
   modelos.py      Modelos de Pydantic
   config.py       Configuración desde variables de entorno o .env
+evaluacion/       Mensajes etiquetados y script que compara LLM y regex
 tests/            Pruebas con pytest (el LLM se simula)
 ```
 
