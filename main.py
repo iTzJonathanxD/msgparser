@@ -8,7 +8,7 @@ from fastapi import FastAPI, HTTPException
 from ollama import Client, ResponseError
 from pydantic import BaseModel, Field, ValidationError
 
-from config import configuracion
+from app.config import configuracion
 
 logger = logging.getLogger("msgparser")
 

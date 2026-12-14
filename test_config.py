@@ -1,7 +1,7 @@
 import pytest
 from pydantic import ValidationError
 
-from config import Configuracion
+from app.config import Configuracion
 
 
 def test_valores_por_defecto(monkeypatch):
