@@ -6,7 +6,7 @@ import pytest
 from fastapi.testclient import TestClient
 from ollama import ResponseError
 
-import main
+from app import llm
 from app.extractores import detectar_estado, extraer_fecha, extraer_numero
 from app.modelos import EstadoReserva
 from main import app
@@ -30,13 +30,13 @@ class LLMFalso:
 @pytest.fixture(autouse=True)
 def llm_caido(monkeypatch):
     falso = LLMFalso(*[ConnectionError("Ollama no disponible")] * 5)
-    monkeypatch.setattr(main, "cliente_llm", falso)
+    monkeypatch.setattr(llm, "cliente_llm", falso)
     return falso
 
 
 def usar_llm(monkeypatch, *respuestas):
     falso = LLMFalso(*respuestas)
-    monkeypatch.setattr(main, "cliente_llm", falso)
+    monkeypatch.setattr(llm, "cliente_llm", falso)
     return falso
 
 
