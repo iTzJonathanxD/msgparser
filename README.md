@@ -68,6 +68,19 @@ Respuesta:
 
 Si el mensaje no trae número de reserva, la API responde 422.
 
+## Estructura
+
+```
+app/
+  main.py         Endpoints de la API
+  procesador.py   Orquesta el LLM, los reintentos y el respaldo con regex
+  llm.py          Cliente de Ollama con salida estructurada
+  extractores.py  Extracción con expresiones regulares
+  modelos.py      Modelos de Pydantic
+  config.py       Configuración desde variables de entorno o .env
+tests/            Pruebas con pytest (el LLM se simula)
+```
+
 ## Pruebas
 
 ```bash
