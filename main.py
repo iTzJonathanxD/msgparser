@@ -1,14 +1,14 @@
 import logging
 import re
 from datetime import date
-from enum import Enum
 
 import httpx
 from fastapi import FastAPI, HTTPException
 from ollama import Client, ResponseError
-from pydantic import BaseModel, Field, ValidationError
+from pydantic import ValidationError
 
 from app.config import configuracion
+from app.modelos import DatosReserva, EstadoReserva, MensajeEntrada
 
 logger = logging.getLogger("msgparser")
 
@@ -18,24 +18,6 @@ INSTRUCCIONES_LLM = (
     "estado: confirmada, cancelada, modificada o pendiente. "
     "fecha: la fecha mencionada en formato AAAA-MM-DD, o null si no aparece."
 )
-
-
-class EstadoReserva(str, Enum):
-    confirmada = "confirmada"
-    cancelada = "cancelada"
-    modificada = "modificada"
-    pendiente = "pendiente"
-
-
-class MensajeEntrada(BaseModel):
-    texto: str = Field(min_length=5)
-
-
-class DatosReserva(BaseModel):
-    numero_reserva: str = Field(min_length=1)
-    estado: EstadoReserva
-    fecha: date | None = None
-
 
 PATRON_NUMERO = re.compile(
     r"(?:reserva|#)\s*(?:(?:n[úu]mero|n[°º.o]*)\s*)?#?\s*(\d{3,})",
