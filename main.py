@@ -1,5 +1,4 @@
 import logging
-import os
 import re
 from datetime import date
 from enum import Enum
@@ -9,12 +8,9 @@ from fastapi import FastAPI, HTTPException
 from ollama import Client, ResponseError
 from pydantic import BaseModel, Field, ValidationError
 
-logger = logging.getLogger("msgparser")
+from config import configuracion
 
-OLLAMA_URL = os.getenv("OLLAMA_URL", "http://127.0.0.1:11434")
-OLLAMA_MODELO = os.getenv("OLLAMA_MODELO", "llama3.2")
-OLLAMA_TIMEOUT = float(os.getenv("OLLAMA_TIMEOUT", "30"))
-INTENTOS_LLM = 2
+logger = logging.getLogger("msgparser")
 
 INSTRUCCIONES_LLM = (
     "Extrae los datos de la reserva del mensaje del usuario y responde solo con JSON. "
@@ -54,7 +50,7 @@ PALABRAS_ESTADO = {
     EstadoReserva.confirmada: ("confirmada", "confirmado", "confirmación", "confirmacion"),
 }
 
-cliente_llm = Client(host=OLLAMA_URL, timeout=OLLAMA_TIMEOUT)
+cliente_llm = Client(host=configuracion.url, timeout=configuracion.timeout)
 
 
 def extraer_numero(texto: str) -> str | None:
@@ -96,7 +92,7 @@ def extraer_con_regex(texto: str) -> DatosReserva | None:
 
 def extraer_con_llm(texto: str) -> DatosReserva:
     respuesta = cliente_llm.chat(
-        model=OLLAMA_MODELO,
+        model=configuracion.modelo,
         messages=[
             {"role": "system", "content": INSTRUCCIONES_LLM},
             {"role": "user", "content": texto},
@@ -108,7 +104,7 @@ def extraer_con_llm(texto: str) -> DatosReserva:
 
 
 def extraer_datos(texto: str) -> DatosReserva | None:
-    for intento in range(1, INTENTOS_LLM + 1):
+    for intento in range(1, configuracion.intentos + 1):
         try:
             return extraer_con_llm(texto)
         except ValidationError as error:

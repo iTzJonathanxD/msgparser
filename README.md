@@ -24,6 +24,9 @@ ollama pull llama3.2
 | `OLLAMA_URL` | `http://127.0.0.1:11434` | Dirección del servidor de Ollama |
 | `OLLAMA_MODELO` | `llama3.2` | Modelo que extrae los datos |
 | `OLLAMA_TIMEOUT` | `30` | Segundos máximos de espera por respuesta |
+| `OLLAMA_INTENTOS` | `2` | Intentos con el LLM antes de usar regex |
+
+Copia `.env.example` como `.env` y ajusta los valores. El archivo `.env` no se sube al repositorio.
 
 ## Instalación
 
