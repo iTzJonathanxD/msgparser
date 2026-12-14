@@ -15,6 +15,7 @@ def test_usa_la_respuesta_del_llm(cliente, usar_llm):
         "numero_reserva": "A-77",
         "estado": "modificada",
         "fecha": "2026-12-20",
+        "origen": "llm",
     }
     assert falso.llamadas == 1
 
@@ -27,6 +28,7 @@ def test_reintenta_si_el_llm_devuelve_json_invalido(cliente, usar_llm):
     respuesta = cliente.post("/mensajes", json={"texto": "La reserva 4821 fue cancelada"})
     assert respuesta.status_code == 200
     assert respuesta.json()["estado"] == "cancelada"
+    assert respuesta.json()["origen"] == "llm"
     assert falso.llamadas == 2
 
 
@@ -41,6 +43,7 @@ def test_usa_regex_si_el_llm_falla_dos_veces(cliente, usar_llm):
         "numero_reserva": "4821",
         "estado": "confirmada",
         "fecha": "2026-10-15",
+        "origen": "regex",
     }
     assert falso.llamadas == 2
 
@@ -50,6 +53,7 @@ def test_no_reintenta_si_ollama_devuelve_error(cliente, usar_llm):
     respuesta = cliente.post("/mensajes", json={"texto": "La reserva 4821 fue cancelada"})
     assert respuesta.status_code == 200
     assert respuesta.json()["numero_reserva"] == "4821"
+    assert respuesta.json()["origen"] == "regex"
     assert falso.llamadas == 1
 
 
@@ -57,6 +61,7 @@ def test_llm_caido_usa_regex(cliente, llm_caido):
     respuesta = cliente.post("/mensajes", json={"texto": "La reserva 4821 fue cancelada"})
     assert respuesta.status_code == 200
     assert respuesta.json()["estado"] == "cancelada"
+    assert respuesta.json()["origen"] == "regex"
     assert llm_caido.llamadas == 1
 
 
@@ -69,6 +74,7 @@ def test_mensaje_completo(cliente):
         "numero_reserva": "5512",
         "estado": "confirmada",
         "fecha": "2026-10-15",
+        "origen": "regex",
     }
 
 

@@ -19,3 +19,12 @@ class DatosReserva(BaseModel):
     numero_reserva: str = Field(min_length=1)
     estado: EstadoReserva
     fecha: date | None = None
+
+
+class OrigenDatos(str, Enum):
+    llm = "llm"
+    regex = "regex"
+
+
+class ResultadoReserva(DatosReserva):
+    origen: OrigenDatos

@@ -1,6 +1,6 @@
 from fastapi import FastAPI, HTTPException
 
-from app.modelos import DatosReserva, MensajeEntrada
+from app.modelos import MensajeEntrada, ResultadoReserva
 from app.procesador import extraer_datos
 
 app = FastAPI(
@@ -15,8 +15,8 @@ def salud() -> dict[str, str]:
     return {"estado": "ok"}
 
 
-@app.post("/mensajes", response_model=DatosReserva)
-def procesar_mensaje(mensaje: MensajeEntrada) -> DatosReserva:
+@app.post("/mensajes", response_model=ResultadoReserva)
+def procesar_mensaje(mensaje: MensajeEntrada) -> ResultadoReserva:
     datos = extraer_datos(mensaje.texto)
     if datos is None:
         raise HTTPException(

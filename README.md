@@ -65,10 +65,10 @@ Petición:
 Respuesta:
 
 ```json
-{"numero_reserva": "5512", "estado": "confirmada", "fecha": "2026-10-15"}
+{"numero_reserva": "5512", "estado": "confirmada", "fecha": "2026-10-15", "origen": "llm"}
 ```
 
-Si el mensaje no trae número de reserva, la API responde 422.
+`origen` indica si los datos los extrajo el LLM (`llm`) o el respaldo con expresiones regulares (`regex`). Si el mensaje no trae número de reserva, la API responde 422.
 
 ## Estructura
 
